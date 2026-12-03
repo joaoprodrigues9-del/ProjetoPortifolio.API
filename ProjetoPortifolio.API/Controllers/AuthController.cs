@@ -22,8 +22,8 @@ namespace ProjetoPortifolio.API.Controllers
         {
             var novaUsuario = new Usuario
             {
-                nomeExibicao = cadastrar.nomeExibicao,
                 Nome = cadastrar.Nome,
+                Username = cadastrar.Username,
                 Senha = cadastrar.Senha
             };
 
@@ -36,14 +36,14 @@ namespace ProjetoPortifolio.API.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login(Usuario login)
         {
-            var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.nomeExibicao == login.nomeExibicao && u.Senha == login.Senha);
+            var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.Nome == login.Nome && u.Senha == login.Senha);
 
             if (usuario == null) 
             {
                 return NotFound("Credenciais inválidas.");
             }
 
-            return Ok(new { Nome = usuario.nomeExibicao });
+            return Ok(new { Nome = usuario.Username });
         }
     }
 }

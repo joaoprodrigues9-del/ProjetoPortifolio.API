@@ -27,7 +27,7 @@ namespace ProjetoPortifolio.API.Controllers
         {
             _context.Turma.Add(turma);
             await _context.SaveChangesAsync();
-            return Ok("Turma Cadastrada com sucesso");
+            return Ok("Turma Cadastrada com sucesso.");
         }
         [HttpPut]
         public async Task<ActionResult<Turma>> AlterarTurma(int id, Turma turma)
@@ -42,7 +42,7 @@ namespace ProjetoPortifolio.API.Controllers
 
             await _context.SaveChangesAsync();
 
-            return Ok("Turma editada com sucesso");
+            return Ok("Turma editada com sucesso.");
         }
         [HttpDelete]
         public async Task<ActionResult<Turma>> DeleteTurma(int id)
@@ -56,7 +56,7 @@ namespace ProjetoPortifolio.API.Controllers
             _context.Turma.Remove(turma);
             await _context.SaveChangesAsync();
 
-            return Ok("Turma Deletada com sucesso");
+            return Ok("Turma Deletada com sucesso.");
         }
     }
 }

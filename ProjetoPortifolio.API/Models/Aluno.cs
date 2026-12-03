@@ -10,6 +10,5 @@
         public string Tecnologias { get; set; }
         public string Certificados { get; set; }
         public string ferramentasConhecidas { get; set; }
-        public string Projetos { get; set; }
     }
 }
